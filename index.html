@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Binance Quantum Sheep ($BQS)</title>
+<meta name="description" content="Binance Quantum Sheep ($BQS) — a golden-sepia Tang cloud-collar ram caught between meme and gold. BSC." />
+<meta property="og:title" content="Binance Quantum Sheep ($BQS)" />
+<meta property="og:description" content="A golden-sepia Tang cloud-collar ram, suspended between meme and gold." />
+<meta property="og:image" content="https://binancequantumsheep.vercel.app/assets/banner.png" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Binance Quantum Sheep ($BQS)" />
+<meta name="twitter:image" content="https://binancequantumsheep.vercel.app/assets/banner.png" />
+<meta name="theme-color" content="#110B03" />
+<link rel="icon" type="image/png" href="assets/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Noto+Serif+SC:wght@500;700;900&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body data-state="super">
+
+<!-- ============ NAV ============ -->
+<header class="nav-wrap">
+  <nav class="pill" aria-label="Main">
+    <a class="brand" href="#top">
+      <span class="brand-mark"><img src="assets/logo-512.png" alt="Binance Quantum Sheep" width="36" height="36" /></span>
+      <span class="brand-txt">$BQS</span>
+    </a>
+    <div class="nav-links">
+      <a href="#story" data-en="Story" data-zh="故事">Story</a>
+      <a href="#art" data-en="Art" data-zh="画廊">Art</a>
+      <a href="#states" data-en="States" data-zh="量子态">States</a>
+    </div>
+    <div class="nav-actions">
+      <button class="lang" id="langToggle" type="button" aria-label="Switch language"><span class="l-en on">EN</span><span class="sep">/</span><span class="l-zh">中文</span></button>
+      <a class="btn btn-gold buy-link" href="#" target="_blank" rel="noopener" data-en="Buy" data-zh="购买">Buy</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+<!-- ============ HERO ============ -->
+<section class="hero" id="states">
+  <canvas id="waveCanvas" class="wave-canvas" aria-hidden="true"></canvas>
+  <div class="hero-grid">
+    <div class="hero-copy reveal">
+      <div class="eyebrow"><span class="chain-chip">BSC · BEP-20</span><span class="eyebrow-cn">量子神羊</span></div>
+      <h1 class="title">
+        <span class="t-line">Binance</span>
+        <span class="t-line t-gold">Quantum</span>
+        <span class="t-line">Sheep</span>
+      </h1>
+      <div class="ticker-row">
+        <span class="ticker-pill">$BQS</span>
+        <p class="tagline" data-en="A golden-sepia ram in a Tang cloud collar, suspended between meme and gold — until someone looks." data-zh="一只身披唐风祥云立领的金褐神羊，悬于迷因与黄金之间——直到有人观测它。">A golden-sepia ram in a Tang cloud collar, suspended between meme and gold — until someone looks.</p>
+      </div>
+
+      <!-- State switch -->
+      <div class="state-switch" role="tablist" aria-label="Quantum state">
+        <button class="state-btn" role="tab" data-s="sepia" type="button"><span class="ket">|0⟩</span> <span data-en="Sepia" data-zh="金褐">Sepia</span></button>
+        <button class="state-btn on" role="tab" data-s="super" type="button"><span class="ket">|Ψ⟩</span> <span data-en="Superposition" data-zh="叠加态">Superposition</span></button>
+        <button class="state-btn" role="tab" data-s="quantum" type="button"><span class="ket">|1⟩</span> <span data-en="Quantum" data-zh="量子">Quantum</span></button>
+      </div>
+      <div class="equation" aria-live="polite">
+        <span class="eq-label" data-en="STATE READOUT" data-zh="状态读数">STATE READOUT</span>
+        <code id="eqOut">|ψ⟩ = α|Meme⟩ + β|Gold⟩</code>
+      </div>
+
+      <!-- CA card: BSC only -->
+      <div class="ca-card">
+        <div class="ca-head">
+          <span class="ca-chain"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 1.5 15.2 4.7 12 7.9 8.8 4.7 12 1.5Zm-6.1 6.1 3.2 3.2-3.2 3.2L2.7 10.8l3.2-3.2Zm12.2 0 3.2 3.2-3.2 3.2-3.2-3.2 3.2-3.2ZM12 8.6l3.2 3.2-3.2 3.2-3.2-3.2L12 8.6Zm0 6.6 3.2 3.2L12 21.6l-3.2-3.2L12 15.2Z"/></svg> BSC</span>
+          <span class="ca-status" data-en="Contract" data-zh="合约地址">Contract</span>
+        </div>
+        <div class="ca-row">
+          <span class="ca-k">CA:</span>
+          <code class="ca-val" id="caVal">0xcomingsoon</code>
+          <button class="btn btn-copy" id="copyCa" type="button" data-en="Copy" data-zh="复制">Copy</button>
+        </div>
+        <div class="ca-links">
+          <a class="buy-link" href="#" target="_blank" rel="noopener">PancakeSwap ↗</a>
+          <a class="scan-link" href="#" target="_blank" rel="noopener">BscScan ↗</a>
+          <a class="dex-link" href="#" target="_blank" rel="noopener">DexScreener ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Moon-gate portrait -->
+    <div class="hero-portrait reveal">
+      <div class="orbit orbit-1" aria-hidden="true"></div>
+      <div class="orbit orbit-2" aria-hidden="true"></div>
+      <div class="orbit orbit-3" aria-hidden="true"></div>
+      <div class="moon-gate" id="moonGate">
+        <div class="gate-ring"></div>
+        <img class="portrait-img" src="assets/logo.png" alt="Binance Quantum Sheep — golden-sepia ram with curved horns and a Tang cloud-collar robe" width="1024" height="1024" fetchpriority="high" />
+        <div class="portrait-sheen" aria-hidden="true"></div>
+      </div>
+      <div class="seal" aria-hidden="true"><span>量</span><span>子</span><span>神</span><span>羊</span></div>
+      <div class="ket-badge" id="ketBadge" aria-hidden="true">|Ψ⟩</div>
+    </div>
+  </div>
+
+  <!-- Stats strip -->
+  <div class="stats reveal" id="stats">
+    <div class="stat"><span class="stat-k" data-en="Price" data-zh="价格">Price</span><span class="stat-v" id="stPrice">--</span></div>
+    <div class="stat"><span class="stat-k" data-en="Market Cap" data-zh="市值">Market Cap</span><span class="stat-v" id="stMcap">--</span></div>
+    <div class="stat"><span class="stat-k" data-en="24h Volume" data-zh="24小时成交量">24h Volume</span><span class="stat-v" id="stVol">--</span></div>
+    <div class="stat"><span class="stat-k" data-en="Liquidity" data-zh="流动性">Liquidity</span><span class="stat-v" id="stLiq">--</span></div>
+    <div class="stat stat-note"><span id="stNote" data-en="Live stats appear after launch" data-zh="上线后显示实时数据">Live stats appear after launch</span></div>
+  </div>
+</section>
+
+<!-- cloud divider -->
+<div class="divider divider-down" aria-hidden="true"></div>
+
+<!-- ============ STORY (parchment band) ============ -->
+<section class="story" id="story">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-kicker" data-en="The Scroll" data-zh="羊皮卷">The Scroll</span>
+      <h2><span data-en="Three chapters of the " data-zh="量子神羊的">Three chapters of the </span><em data-en="Quantum Ram" data-zh="三个篇章">Quantum Ram</em></h2>
+    </div>
+
+    <article class="chapter reveal">
+      <div class="ch-num"><span>01</span><i>壹</i></div>
+      <div class="ch-body">
+        <h3><span data-en="Superposition" data-zh="叠加态">Superposition</span> <small>叠加态</small></h3>
+        <p data-en="In quantum physics a system can hold two possibilities at once until it is observed. $BQS borrows that idea for a meme: the golden ram is both a joke and a treasure, |Meme⟩ and |Gold⟩, written together as |ψ⟩ = α|Meme⟩ + β|Gold⟩." data-zh="在量子物理中，一个系统在被观测之前可以同时处于两种可能状态。$BQS 把这个概念借给了迷因：这只金羊既是玩笑，也是珍宝，即 |Meme⟩ 与 |Gold⟩，合写为 |ψ⟩ = α|Meme⟩ + β|Gold⟩。">In quantum physics a system can hold two possibilities at once until it is observed. $BQS borrows that idea for a meme: the golden ram is both a joke and a treasure, |Meme⟩ and |Gold⟩, written together as |ψ⟩ = α|Meme⟩ + β|Gold⟩.</p>
+        <code class="ch-eq">|ψ⟩ = α|Meme⟩ + β|Gold⟩ ,  |α|² + |β|² = 1</code>
+      </div>
+      <div class="ch-glyph" aria-hidden="true">Ψ</div>
+    </article>
+
+    <article class="chapter chapter-rev reveal">
+      <div class="ch-num"><span>02</span><i>贰</i></div>
+      <div class="ch-body">
+        <h3><span data-en="Tang Cloud Ram" data-zh="祥云神羊">Tang Cloud Ram</span> <small>祥云神羊</small></h3>
+        <p data-en="The sheep (羊) has long stood for good fortune in Chinese culture — the character itself lives inside 祥, “auspicious.” Our ram wears a Tang-style stand-up collar embroidered with ruyi clouds (如意祥云), curled wool like carved jade, and horns that spiral like orbits. Old silk and new physics share one portrait." data-zh="羊在中国文化中历来象征吉祥——“祥”字本身就含有“羊”。我们的神羊身着唐风立领，绣有如意祥云，卷曲的羊毛如雕玉，双角如轨道般盘旋。古老的丝绸与崭新的物理，共处一幅肖像之中。">The sheep (羊) has long stood for good fortune in Chinese culture — the character itself lives inside 祥, “auspicious.” Our ram wears a Tang-style stand-up collar embroidered with ruyi clouds (如意祥云), curled wool like carved jade, and horns that spiral like orbits. Old silk and new physics share one portrait.</p>
+        <div class="ch-tags"><span>如意祥云</span><span>唐风立领</span><span>吉祥</span></div>
+      </div>
+      <div class="ch-glyph" aria-hidden="true">羊</div>
+    </article>
+
+    <article class="chapter reveal">
+      <div class="ch-num"><span>03</span><i>叁</i></div>
+      <div class="ch-body">
+        <h3><span data-en="Wavefunction" data-zh="波函数">Wavefunction</span> <small>波函数</small></h3>
+        <p data-en="$BQS is a community meme token on BSC (BEP-20). The contract address will be published here and in the hero card at launch. Nothing on this page is financial advice; always verify the contract address from official channels before trading." data-zh="$BQS 是 BSC 上的社区迷因代币（BEP-20）。合约地址将在上线时公布于此及首页合约卡片中。本页面内容不构成任何财务建议；交易前请务必通过官方渠道核实合约地址。">$BQS is a community meme token on BSC (BEP-20). The contract address will be published here and in the hero card at launch. Nothing on this page is financial advice; always verify the contract address from official channels before trading.</p>
+        <dl class="token-facts">
+          <div><dt data-en="Chain" data-zh="链">Chain</dt><dd>BSC · BEP-20</dd></div>
+          <div><dt data-en="Contract" data-zh="合约">Contract</dt><dd><code class="ca-inline">0xcomingsoon</code></dd></div>
+          <div><dt data-en="Supply" data-zh="总量">Supply</dt><dd>TBD</dd></div>
+          <div><dt data-en="Tax" data-zh="税率">Tax</dt><dd>TBD</dd></div>
+        </dl>
+      </div>
+      <div class="ch-glyph" aria-hidden="true">波</div>
+    </article>
+  </div>
+</section>
+
+<div class="divider divider-up" aria-hidden="true"></div>
+
+<!-- ============ GALLERY ============ -->
+<section class="art" id="art">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-kicker" data-en="Imperial Gallery" data-zh="御览画廊">Imperial Gallery</span>
+      <h2><span data-en="Original " data-zh="原创">Original </span><em data-en="Artworks" data-zh="艺术作品">Artworks</em></h2>
+    </div>
+    <div class="bento">
+      <figure class="art-card art-a reveal" data-full="assets/gallery/01_quantum_scroll.jpg">
+        <img src="assets/gallery/01_quantum_scroll.jpg" alt="The golden ram resting inside concentric glowing quantum interference waves and auspicious clouds" loading="lazy" width="1152" height="864" />
+        <figcaption><span class="cap-n">I</span><span data-en="Quantum Scroll" data-zh="量子卷轴">Quantum Scroll</span><small>量子卷轴</small></figcaption>
+      </figure>
+      <figure class="art-card art-b reveal" data-full="assets/gallery/02_entangled_twins.jpg">
+        <img src="assets/gallery/02_entangled_twins.jpg" alt="Two mirror-image golden rams facing each other across a moon-gate double-slit portal" loading="lazy" width="1152" height="864" />
+        <figcaption><span class="cap-n">II</span><span data-en="Entangled Twins" data-zh="纠缠双羊">Entangled Twins</span><small>纠缠双羊</small></figcaption>
+      </figure>
+      <figure class="art-card art-c reveal" data-full="assets/gallery/03_golden_observatory.jpg">
+        <img src="assets/gallery/03_golden_observatory.jpg" alt="A gilded armillary sphere transformed into a quantum orbital above misty golden mountains, a ram watching" loading="lazy" width="1152" height="864" />
+        <figcaption><span class="cap-n">III</span><span data-en="Golden Observatory" data-zh="黄金观象台">Golden Observatory</span><small>黄金观象台</small></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMUNITY / LINKS ============ -->
+<section class="links-sec">
+  <div class="wrap links-row reveal">
+    <div>
+      <span class="sec-kicker" data-en="Follow the flock" data-zh="关注羊群">Follow the flock</span>
+      <h2 class="links-title"><span data-en="Official " data-zh="官方">Official </span><em data-en="Channels" data-zh="频道">Channels</em></h2>
+    </div>
+    <div class="socials">
+      <a class="social" id="socX" href="#" aria-disabled="true"><span>𝕏</span> <span data-en="X · coming soon" data-zh="X · 即将公布">X · coming soon</span></a>
+      <a class="social" id="socTg" href="#" aria-disabled="true"><span>✈</span> <span data-en="Telegram · coming soon" data-zh="电报 · 即将公布">Telegram · coming soon</span></a>
+      <a class="social social-live buy-link" href="#" target="_blank" rel="noopener"><span>🥞</span> PancakeSwap</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="foot-brand">
+      <span class="brand-mark"><img src="assets/logo-512.png" alt="" width="32" height="32" /></span>
+      <div><strong>Binance Quantum Sheep</strong><span>$BQS · BSC</span></div>
+    </div>
+    <p class="disclaimer" data-en="$BQS is a meme coin with no intrinsic value or expectation of financial return. This site is for entertainment only and is not financial advice. Crypto is volatile — do your own research." data-zh="$BQS 是一种迷因币，没有内在价值，也不承诺任何财务回报。本网站仅供娱乐，不构成财务建议。加密货币波动剧烈——请自行研究。">$BQS is a meme coin with no intrinsic value or expectation of financial return. This site is for entertainment only and is not financial advice. Crypto is volatile — do your own research.</p>
+    <div class="foot-links">
+      <a class="scan-link" href="#" target="_blank" rel="noopener">BscScan</a>
+      <a class="dex-link" href="#" target="_blank" rel="noopener">DexScreener</a>
+      <a href="assets/banner.png" download="bqs-banner-3x1.png" data-en="Download 3:1 Header Banner" data-zh="下载 3:1 头图横幅">Download 3:1 Header Banner</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile sticky bar -->
+<div class="mobile-bar">
+  <button class="btn btn-ghost" id="copyCaMobile" type="button" data-en="Copy CA" data-zh="复制合约">Copy CA</button>
+  <a class="btn btn-gold buy-link" href="#" target="_blank" rel="noopener" data-en="Buy on PancakeSwap" data-zh="在 PancakeSwap 购买">Buy on PancakeSwap</a>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" id="lbClose" type="button" aria-label="Close">✕</button>
+  <img id="lbImg" src="" alt="" />
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
