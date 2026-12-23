@@ -4,7 +4,7 @@ window.BQS_CONFIG = {
   ticker: "$BQS",
   chain: "BSC",
   chainId: 56,
-  ca: "0xcomingsoon",
+  ca: "0x33e4c26e7ebfe07b40aaa68fec9094d047977777",
   links: {
     x: "https://x.com/BQSONBNB",
     telegram: "",   // set the official Telegram URL here when available
