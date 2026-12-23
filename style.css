@@ -240,27 +240,6 @@ body[data-state="quantum"] .portrait-img{filter:saturate(1.2) brightness(1.06) c
 html[lang="zh-CN"] h3 small, html[lang="zh-CN"] figcaption small{display:none}
 .ch-body h3 small{white-space:nowrap}
 
-/* ---------- X POST & MEME KIT ---------- */
-.memes-sec{padding:72px 0 36px;background:var(--lacquer)}
-.memes-sub{margin:12px 0 0;color:rgba(255,246,214,.68);max-width:56ch;font-size:.98rem}
-.meme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:34px;align-items:stretch}
-.meme-card{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,rgba(253,230,138,.05),rgba(17,11,3,.86));box-shadow:0 20px 60px rgba(0,0,0,.45);transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s}
-.meme-card:hover{transform:translateY(-4px);border-color:var(--line-strong)}
-.meme-img-wrap{background:radial-gradient(circle at 50% 45%,#241706 0%,#110B03 78%);aspect-ratio:4/3;overflow:hidden;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center}
-.meme-img-wrap.meme-square{aspect-ratio:4/3;max-height:none}
-.meme-img-wrap img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .5s ease}
-.meme-card:hover .meme-img-wrap img{transform:scale(1.025)}
-.meme-body{display:flex;flex-direction:column;gap:14px;padding:20px;flex:1}
-.meme-meta{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.meme-tag{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
-.meme-ratio{font-family:var(--mono);font-size:.72rem;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:rgba(255,246,214,.65)}
-.tweet-copy{margin:0;padding:14px 16px;border-radius:12px;border:1px solid rgba(253,230,138,.14);background:rgba(12,8,2,.72);color:#FFF6D6;font-family:var(--mono);font-size:.81rem;line-height:1.58;white-space:pre-wrap;word-break:break-word;flex:1}
-.meme-actions{display:flex;flex-wrap:wrap;gap:10px;padding-top:4px}
-.meme-actions .btn{font-size:.82rem;padding:9px 14px}
-@media (max-width:960px){
-  .meme-grid{grid-template-columns:1fr}
-  .meme-img-wrap.meme-square{max-height:none}
-}
 
 
 /* ================= PHASE 2 ================= */
@@ -335,8 +314,6 @@ body[data-state="super"] .portrait-video{filter:saturate(1.06)}
 .mq-item:hover img{transform:scale(1.04)}
 @media (prefers-reduced-motion:reduce){.mq-left .mq-track,.mq-right .mq-track{animation:none}.mq{overflow-x:auto}}
 
-/* meme polish */
-.meme-card::after{content:"";position:absolute;inset:8px;border:1px solid rgba(253,230,138,.1);border-radius:12px;pointer-events:none;z-index:1}
 .lightbox video{max-width:94vw;max-height:88vh;border-radius:12px;border:1px solid var(--line-strong);box-shadow:0 30px 90px rgba(0,0,0,.8);background:#000}
 .lightbox video[hidden],.lightbox img[hidden]{display:none}
 
