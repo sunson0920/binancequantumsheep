@@ -32,7 +32,7 @@
   function wireSocial(id, url) {
     const a = document.getElementById(id);
     if (!a) return;
-    if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; a.removeAttribute("aria-disabled"); a.querySelector("[data-en]") && (a.querySelector("[data-en]").textContent = id === "socX" ? "X" : "Telegram"); }
+    if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; a.removeAttribute("aria-disabled"); a.classList.add("social-live"); const lbl = a.querySelector("[data-en]"); if (lbl && /coming soon/i.test(lbl.getAttribute("data-en") || "")) { const t = id === "socX" ? "X" : "Telegram"; lbl.setAttribute("data-en", t); lbl.setAttribute("data-zh", t); lbl.textContent = t; } }
     else { a.addEventListener("click", (e) => e.preventDefault()); }
   }
   wireSocial("socX", links.x);
