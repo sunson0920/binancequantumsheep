@@ -17,9 +17,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Noto+Serif+SC:wght@500;700;900&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body data-state="super">
+<div class="grain" aria-hidden="true"></div>
 
 <!-- ============ NAV ============ -->
 <header class="nav-wrap">
@@ -30,8 +31,8 @@
     </a>
     <div class="nav-links">
       <a href="#story" data-en="Story" data-zh="故事">Story</a>
+      <a href="#living" data-en="Living" data-zh="活态">Living</a>
       <a href="#art" data-en="Art" data-zh="画廊">Art</a>
-      <a href="#states" data-en="States" data-zh="量子态">States</a>
       <a href="#memes" data-en="Memes" data-zh="迷因帖">Memes</a>
     </div>
     <div class="nav-actions">
@@ -96,6 +97,9 @@
       <div class="moon-gate" id="moonGate">
         <div class="gate-ring"></div>
         <img class="portrait-img" src="assets/logo.png" alt="Binance Quantum Sheep — golden-sepia ram with curved horns and a Tang cloud-collar robe" width="1024" height="1024" fetchpriority="high" />
+        <video class="portrait-video" autoplay muted loop playsinline preload="auto" poster="assets/video/hero_ram_quantum_poster.jpg" aria-label="The golden-sepia Tang cloud-collar ram breathing as quantum rings pulse behind it">
+          <source src="assets/video/hero_ram_quantum.mp4" type="video/mp4" />
+        </video>
         <div class="portrait-sheen" aria-hidden="true"></div>
       </div>
       <div class="seal" aria-hidden="true"><span>量</span><span>子</span><span>神</span><span>羊</span></div>
@@ -163,27 +167,68 @@
 
 <div class="divider divider-up" aria-hidden="true"></div>
 
+<!-- ============ LIVING STATES ============ -->
+<section class="living" id="living">
+  <div class="wrap">
+    <div class="sec-head living-head reveal">
+      <span class="sec-kicker" data-en="Moving Scrolls · Looping Cinema" data-zh="动态画卷 · 循环影像">Moving Scrolls · Looping Cinema</span>
+      <h2><span data-en="Living " data-zh="活态">Living </span><em data-en="States" data-zh="量子羊">States</em> <small class="living-cn">活态量子羊</small></h2>
+      <p class="living-sub" data-en="Three living paintings of the golden ram — superposition, entanglement, and the observatory of orbits. Tap any stage to open it full screen." data-zh="三幅会呼吸的金羊画卷——叠加、纠缠与轨道观象。轻触任一画面即可全屏观看。">Three living paintings of the golden ram — superposition, entanglement, and the observatory of orbits. Tap any stage to open it full screen.</p>
+    </div>
+    <div class="theater">
+      <figure class="stage stage-lead reveal" data-video="assets/video/char_superposition.mp4">
+        <video autoplay muted loop playsinline preload="metadata" poster="assets/video/char_superposition_poster.jpg"><source src="assets/video/char_superposition.mp4" type="video/mp4" /></video>
+        <button class="stage-open" type="button" aria-label="Open video full screen"><span>⤢</span></button>
+        <figcaption><span class="stage-n">壹</span><span class="stage-t" data-en="Superposition on Silk Clouds" data-zh="祥云叠加态">Superposition on Silk Clouds</span><small data-en="Golden wave ripples spread and echo before becoming one again." data-zh="金色波纹层层扩散，回声分离又再度合一。">Golden wave ripples spread and echo before becoming one again.</small></figcaption>
+      </figure>
+      <figure class="stage stage-side reveal" data-video="assets/video/char_entangled_gate.mp4">
+        <video autoplay muted loop playsinline preload="metadata" poster="assets/video/char_entangled_gate_poster.jpg"><source src="assets/video/char_entangled_gate.mp4" type="video/mp4" /></video>
+        <button class="stage-open" type="button" aria-label="Open video full screen"><span>⤢</span></button>
+        <figcaption><span class="stage-n">贰</span><span class="stage-t" data-en="Entangled Twins at the Moon Gate" data-zh="月门纠缠双羊">Entangled Twins at the Moon Gate</span><small data-en="Two mirrored rams breathe across the slit of golden light." data-zh="两只镜像金羊隔着金色光缝静静呼吸。">Two mirrored rams breathe across the slit of golden light.</small></figcaption>
+      </figure>
+      <figure class="stage stage-side reveal" data-video="assets/video/world_observatory.mp4">
+        <video autoplay muted loop playsinline preload="metadata" poster="assets/video/world_observatory_poster.jpg"><source src="assets/video/world_observatory.mp4" type="video/mp4" /></video>
+        <button class="stage-open" type="button" aria-label="Open video full screen"><span>⤢</span></button>
+        <figcaption><span class="stage-n">叁</span><span class="stage-t" data-en="The Golden Observatory" data-zh="黄金观象台">The Golden Observatory</span><small data-en="An armillary sphere turns above misty peaks as lantern embers drift by." data-zh="浑天仪在云雾峰峦之上转动，灯火余烬缓缓飘过。">An armillary sphere turns above misty peaks as lantern embers drift by.</small></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <!-- ============ GALLERY ============ -->
 <section class="art" id="art">
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="sec-kicker" data-en="Imperial Gallery" data-zh="御览画廊">Imperial Gallery</span>
       <h2><span data-en="Original " data-zh="原创">Original </span><em data-en="Artworks" data-zh="艺术作品">Artworks</em></h2>
+      <p class="art-sub" data-en="Eight original golden-sepia scrolls. Hover to pause, tap any painting to view it full size." data-zh="八幅原创金褐画卷。悬停暂停，轻触任一画作即可查看大图。">Eight original golden-sepia scrolls. Hover to pause, tap any painting to view it full size.</p>
     </div>
-    <div class="bento">
-      <figure class="art-card art-a reveal" data-full="assets/gallery/01_quantum_scroll.jpg">
-        <img src="assets/gallery/01_quantum_scroll.jpg" alt="The golden ram resting inside concentric glowing quantum interference waves and auspicious clouds" loading="lazy" width="1152" height="864" />
-        <figcaption><span class="cap-n">I</span><span data-en="Quantum Scroll" data-zh="量子卷轴">Quantum Scroll</span><small>量子卷轴</small></figcaption>
-      </figure>
-      <figure class="art-card art-b reveal" data-full="assets/gallery/02_entangled_twins.jpg">
-        <img src="assets/gallery/02_entangled_twins.jpg" alt="Two mirror-image golden rams facing each other across a moon-gate double-slit portal" loading="lazy" width="1152" height="864" />
-        <figcaption><span class="cap-n">II</span><span data-en="Entangled Twins" data-zh="纠缠双羊">Entangled Twins</span><small>纠缠双羊</small></figcaption>
-      </figure>
-      <figure class="art-card art-c reveal" data-full="assets/gallery/03_golden_observatory.jpg">
-        <img src="assets/gallery/03_golden_observatory.jpg" alt="A gilded armillary sphere transformed into a quantum orbital above misty golden mountains, a ram watching" loading="lazy" width="1152" height="864" />
-        <figcaption><span class="cap-n">III</span><span data-en="Golden Observatory" data-zh="黄金观象台">Golden Observatory</span><small>黄金观象台</small></figcaption>
-      </figure>
+  </div>
+  <div class="mq-wrap reveal">
+  <div class="mq mq-left">
+    <div class="mq-track">
+      <figure class="mq-item" data-full="assets/gallery/01_quantum_scroll.jpg"><img src="assets/gallery/01_quantum_scroll.jpg" alt="The golden ram resting inside concentric glowing quantum interference waves and auspicious clouds" loading="lazy" width="1152" height="864" draggable="false" /></figure>
+      <figure class="mq-item" data-full="assets/gallery/02_entangled_twins.jpg"><img src="assets/gallery/02_entangled_twins.jpg" alt="Two mirror-image golden rams facing each other across a moon-gate double-slit portal" loading="lazy" width="1152" height="864" draggable="false" /></figure>
+      <figure class="mq-item" data-full="assets/gallery/03_golden_observatory.jpg"><img src="assets/gallery/03_golden_observatory.jpg" alt="A gilded armillary sphere transformed into a quantum orbital above misty golden mountains, a ram watching" loading="lazy" width="1152" height="864" draggable="false" /></figure>
+      <figure class="mq-item" data-full="assets/gallery/04_silk_wavefunction.jpg"><img src="assets/gallery/04_silk_wavefunction.jpg" alt="Flowing golden silk Tang cloud ribbons curling into sine-wave standing patterns" loading="lazy" width="1152" height="864" draggable="false" /></figure>
+      <figure class="mq-item" data-full="assets/gallery/01_quantum_scroll.jpg" aria-hidden="true" tabindex="-1"><img src="assets/gallery/01_quantum_scroll.jpg" alt="" loading="lazy" width="1152" height="864" draggable="false" /></figure>
+      <figure class="mq-item" data-full="assets/gallery/02_entangled_twins.jpg" aria-hidden="true" tabindex="-1"><img src="assets/gallery/02_entangled_twins.jpg" alt="" loading="lazy" width="1152" height="864" draggable="false" /></figure>
+      <figure class="mq-item" data-full="assets/gallery/03_golden_observatory.jpg" aria-hidden="true" tabindex="-1"><img src="assets/gallery/03_golden_observatory.jpg" alt="" loading="lazy" width="1152" height="864" draggable="false" /></figure>
+      <figure class="mq-item" data-full="assets/gallery/04_silk_wavefunction.jpg" aria-hidden="true" tabindex="-1"><img src="assets/gallery/04_silk_wavefunction.jpg" alt="" loading="lazy" width="1152" height="864" draggable="false" /></figure>
     </div>
+  </div>
+  <div class="mq mq-right">
+    <div class="mq-track">
+      <figure class="mq-item" data-full="assets/gallery/05_golden_wool_nebula.jpg"><img src="assets/gallery/05_golden_wool_nebula.jpg" alt="Golden-sepia Tang cloud-collar ram standing on golden cloud peaks under quantum wave rings" loading="lazy" width="1152" height="864" draggable="false" /></figure>
+      <figure class="mq-item" data-full="assets/gallery/06_moon_gate_dynasty.jpg"><img src="assets/gallery/06_moon_gate_dynasty.jpg" alt="Imperial courtyard moon gate of brushed gold framing a wave interference doorway reflected in still water" loading="lazy" width="1152" height="864" draggable="false" /></figure>
+      <figure class="mq-item" data-full="assets/gallery/07_bronze_compass_ram.jpg"><img src="assets/gallery/07_bronze_compass_ram.jpg" alt="Gilded bronze astrolabe compass with a sleeping golden ram in relief" loading="lazy" width="1152" height="864" draggable="false" /></figure>
+      <figure class="mq-item" data-full="assets/gallery/08_cloud_lantern_flock.jpg"><img src="assets/gallery/08_cloud_lantern_flock.jpg" alt="Golden sheep-shaped lanterns and wool clouds ascending between pagoda ridges at dusk" loading="lazy" width="1152" height="864" draggable="false" /></figure>
+      <figure class="mq-item" data-full="assets/gallery/05_golden_wool_nebula.jpg" aria-hidden="true" tabindex="-1"><img src="assets/gallery/05_golden_wool_nebula.jpg" alt="" loading="lazy" width="1152" height="864" draggable="false" /></figure>
+      <figure class="mq-item" data-full="assets/gallery/06_moon_gate_dynasty.jpg" aria-hidden="true" tabindex="-1"><img src="assets/gallery/06_moon_gate_dynasty.jpg" alt="" loading="lazy" width="1152" height="864" draggable="false" /></figure>
+      <figure class="mq-item" data-full="assets/gallery/07_bronze_compass_ram.jpg" aria-hidden="true" tabindex="-1"><img src="assets/gallery/07_bronze_compass_ram.jpg" alt="" loading="lazy" width="1152" height="864" draggable="false" /></figure>
+      <figure class="mq-item" data-full="assets/gallery/08_cloud_lantern_flock.jpg" aria-hidden="true" tabindex="-1"><img src="assets/gallery/08_cloud_lantern_flock.jpg" alt="" loading="lazy" width="1152" height="864" draggable="false" /></figure>
+    </div>
+  </div>
   </div>
 </section>
 
@@ -336,11 +381,12 @@ https://bqsonbsc.lol | @BQSONBNB
 <div class="lightbox" id="lightbox" hidden>
   <button class="lb-close" id="lbClose" type="button" aria-label="Close">✕</button>
   <img id="lbImg" src="" alt="" />
+  <video id="lbVid" src="" controls loop playsinline muted hidden></video>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="config.js"></script>
-<script src="app.js"></script>
+<script src="config.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

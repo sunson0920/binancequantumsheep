@@ -28,7 +28,11 @@
     if (isLive) a.href = (links.bscscan || "https://bscscan.com/token/") + ca;
     else { a.href = "https://bscscan.com/"; }
   });
-  $$(".dex-link").forEach((a) => { a.href = isLive ? (links.dexscreener || "https://dexscreener.com/bsc/") + ca : "https://dexscreener.com/bsc"; });
+  $$(".dex-link").forEach((a) => {
+    const d = links.dexscreener || "https://dexscreener.com/bsc/";
+    // a full pair URL in config is used as-is; a bare prefix gets the CA appended
+    a.href = /\/bsc\/0x[a-fA-F0-9]{40}$/.test(d) ? d : (isLive ? d + ca : "https://dexscreener.com/bsc");
+  });
   $$(".ca-val, .ca-inline").forEach((el) => { el.textContent = ca; });
   function wireSocial(id, url) {
     const a = document.getElementById(id);
@@ -157,9 +161,52 @@
 
   /* ---------- lightbox ---------- */
   const lb = $("#lightbox"), lbImg = $("#lbImg");
-  function openLb(src, alt) { if (!lb) return; lbImg.src = src; lbImg.alt = alt || ""; lb.hidden = false; document.body.style.overflow = "hidden"; }
-  function closeLb() { if (!lb) return; lb.hidden = true; lbImg.src = ""; document.body.style.overflow = ""; }
-  $$(".art-card").forEach((c) => c.addEventListener("click", () => openLb(c.dataset.full, $("img", c)?.alt)));
+  const lbVid = $("#lbVid");
+  function closeLb() { if (!lb) return; lb.hidden = true; lbImg.src = ""; if (lbVid) { lbVid.pause(); lbVid.removeAttribute("src"); lbVid.load(); lbVid.hidden = true; } lbImg.hidden = false; document.body.style.overflow = ""; }
+  function openLb(src, alt) { if (!lb) return; if (lbVid) lbVid.hidden = true; lbImg.hidden = false; lbImg.src = src; lbImg.alt = alt || ""; lb.hidden = false; document.body.style.overflow = "hidden"; }
+  $$(".mq-item").forEach((c) => c.addEventListener("click", () => openLb(c.dataset.full, $("img", c)?.alt)));
+  function openVid(src) {
+    if (!lb || !lbVid) return;
+    lbImg.hidden = true; lbVid.hidden = false; lbVid.src = src; lbVid.muted = true;
+    lb.hidden = false; document.body.style.overflow = "hidden";
+    const pr = lbVid.play(); if (pr && pr.catch) pr.catch(() => {});
+  }
+  $$(".stage").forEach((st) => st.addEventListener("click", () => openVid(st.dataset.video)));
+
+  /* ---------- hero ornaments: scroll parallax + gentle pointer drift ---------- */
+  const hp = $(".hero-portrait");
+  if (hp && !reduce) {
+    let ticking = false;
+    const upd = () => {
+      const y = window.scrollY || 0;
+      hp.style.setProperty("--py", Math.min(y * 0.08, 60).toFixed(1) + "px");
+      ticking = false;
+    };
+    window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+    upd();
+  }
+
+  /* ---------- keep videos playing (mobile autoplay safety) ---------- */
+  $$("video[autoplay]").forEach((v) => {
+    v.muted = true;
+    const tryPlay = () => { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); };
+    if (v.paused) tryPlay();
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && v.paused && v.id !== "lbVid") tryPlay(); });
+  });
+  document.addEventListener("touchstart", () => { $$("video[autoplay]").forEach((v) => { if (v.paused && v.id !== "lbVid") { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } }); }, { passive: true, once: true });
+
+  /* ---------- nav active section ---------- */
+  const navLinks = $$(".nav-links a");
+  const secs = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  if (secs.length && "IntersectionObserver" in window) {
+    const nio = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
+      });
+    }, { rootMargin: "-35% 0px -55% 0px" });
+    secs.forEach((s) => nio.observe(s));
+  }
   $("#lbClose")?.addEventListener("click", closeLb);
   lb?.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLb(); });
