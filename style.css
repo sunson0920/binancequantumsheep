@@ -378,3 +378,36 @@ body[data-state="super"] .portrait-video{filter:saturate(1.06)}
   .hero-portrait{max-width:min(200px,52vw)}
 }
 html[lang="zh-CN"] .living-cn{display:none}
+
+
+/* ---------- v3 polish ---------- */
+/* 1. moon-gate: clip video/img to circle directly (Chromium ignores parent overflow clip on composited video) */
+.moon-gate{isolation:isolate;transform:translateZ(0)}
+.moon-gate .portrait-video,.moon-gate .portrait-img{border-radius:50%;clip-path:circle(50% at 50% 50%);-webkit-clip-path:circle(50% at 50% 50%)}
+.moon-gate .gate-ring{z-index:4;border-radius:50%;border:3px solid var(--gold);inset:-3px}
+.moon-gate .portrait-sheen{border-radius:50%;clip-path:circle(50% at 50% 50%)}
+
+/* 2. chapter 03 token facts: Chain/Supply/Tax row 1, CA full-width row 2 on one line */
+.token-facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.token-facts .fact-ca{grid-column:1 / -1}
+.token-facts .fact-ca dd{display:flex;align-items:baseline;gap:10px;min-width:0}
+.token-facts .fact-ca .ca-inline{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal;word-break:normal;font-size:clamp(.72rem,1.3vw,.95rem);letter-spacing:.02em;color:inherit;max-width:100%}
+@media (max-width:960px){.token-facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){
+  .token-facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .token-facts div{padding:10px 10px}
+  .token-facts .fact-ca .ca-inline{font-size:clamp(.56rem,2.3vw,.8rem);letter-spacing:0}
+  .token-facts .fact-ca{padding-left:10px;padding-right:10px}
+  /* 3. mobile sticky bar: single-line buttons */
+  .mobile-bar .btn{white-space:nowrap;font-size:.88rem;padding:11px 12px;line-height:1.2}
+  /* tighter hero so CA card clears the sticky bar */
+  .hero-portrait{max-width:min(215px,56vw)}
+  .hero-grid{gap:8px}
+  .eyebrow{margin-bottom:4px}
+  .title{margin-bottom:6px}
+  .ticker-row{margin-bottom:8px}
+  .state-switch{margin-top:8px;margin-bottom:6px}
+  .equation{margin-bottom:8px}
+  .ca-card{padding-top:10px;padding-bottom:10px}
+}
+@media (max-width:380px){.hero-portrait{max-width:min(190px,52vw)}}
