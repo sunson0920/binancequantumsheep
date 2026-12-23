@@ -16,6 +16,7 @@
     const t = $("#langToggle");
     if (t) { $(".l-en", t).classList.toggle("on", lang === "en"); $(".l-zh", t).classList.toggle("on", lang === "zh"); }
     refreshNote();
+    refreshIntents();
     try { localStorage.setItem("bqs_lang", lang); } catch (e) {}
   }
   $("#langToggle")?.addEventListener("click", () => applyLang(lang === "en" ? "zh" : "en"));
@@ -162,6 +163,26 @@
   $("#lbClose")?.addEventListener("click", closeLb);
   lb?.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLb(); });
+
+  
+  /* ---------- X post kit ---------- */
+  function refreshIntents() {
+    $$(".tweet-intent").forEach((a) => {
+      const target = document.getElementById(a.dataset.target);
+      if (!target) return;
+      a.href = "https://x.com/intent/tweet?text=" + encodeURIComponent(target.textContent.trim());
+    });
+  }
+  $$(".copy-tweet").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const target = document.getElementById(btn.dataset.target);
+      if (!target) return;
+      const text = target.textContent.trim();
+      try { await navigator.clipboard.writeText(text); }
+      catch (e) { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (_) {} ta.remove(); }
+      showToast(lang === "zh" ? "推文文案已复制" : "X post text copied");
+    });
+  });
 
   /* ---------- DexScreener stats (only with a real CA) ---------- */
   let statsLive = false;
