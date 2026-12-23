@@ -246,9 +246,9 @@ html[lang="zh-CN"] h3 small, html[lang="zh-CN"] figcaption small{display:none}
 .meme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:34px;align-items:stretch}
 .meme-card{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,rgba(253,230,138,.05),rgba(17,11,3,.86));box-shadow:0 20px 60px rgba(0,0,0,.45);transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s}
 .meme-card:hover{transform:translateY(-4px);border-color:var(--line-strong)}
-.meme-img-wrap{background:#110B03;aspect-ratio:4/3;overflow:hidden;border-bottom:1px solid var(--line)}
-.meme-img-wrap.meme-square{aspect-ratio:1/1;max-height:460px}
-.meme-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.meme-img-wrap{background:radial-gradient(circle at 50% 45%,#241706 0%,#110B03 78%);aspect-ratio:4/3;overflow:hidden;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.meme-img-wrap.meme-square{aspect-ratio:4/3;max-height:none}
+.meme-img-wrap img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .5s ease}
 .meme-card:hover .meme-img-wrap img{transform:scale(1.025)}
 .meme-body{display:flex;flex-direction:column;gap:14px;padding:20px;flex:1}
 .meme-meta{display:flex;align-items:center;justify-content:space-between;gap:10px}
